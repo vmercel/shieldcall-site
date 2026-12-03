@@ -1,0 +1,28 @@
+name: Supabase keepalive
+on:
+  schedule:
+    - cron: "41 8 * * 3"   # weekly, keeps the free Supabase project from pausing
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the REST endpoint (read is blocked by RLS, which still counts as activity)
+        run: |
+          set -e
+          html=$(curl -fsS https://shieldcall-nu.vercel.app/)
+          URL=$(echo "$html" | grep -oE "https://[a-z0-9]+\.supabase\.co/rest/v1/interest_signups" | head -1)
+          KEY=$(echo "$html" | grep -oE "eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+" | head -1)
+          [ -n "$URL" ] && [ -n "$KEY" ] || { echo "Could not find endpoint on live site"; exit 1; }
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -m 20 -w "%{http_code}" "$URL?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" || true)
+            echo "attempt $i status: $code"
+            case "$code" in 200|401|403) exit 0;; esac
+            sleep 20
+          done
+          echo "Supabase did not respond as expected. The project may be paused: restore it in the dashboard."
+          exit 1
