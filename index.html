@@ -441,6 +441,7 @@ section#interest,section#experience{content-visibility:visible}
  .signal-a,.signal-b,.orbit,.fl-arrow i,.ig-ar i{animation:none!important}
  .ig-line i{transition:none;transform:none!important}.sec-head h2::after{transform:none;transition:none}#prog{display:none}
 }
+details{border-bottom:1px solid #D5DEE6;padding:12px 0}details summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:#33414D}
 </style>
 </head>
 <body>
@@ -451,7 +452,7 @@ section#interest,section#experience{content-visibility:visible}
   <nav class="dnav"><a href="#problem" class="hide-s">Problem</a><a href="#how" class="hide-s">Solution</a><a href="#architecture" class="hide-s">Architecture</a><a href="#integrate" class="hide-s">Integrate</a><a href="#app" class="hide-s">App</a><a href="#roadmap" class="hide-s">Roadmap</a><a href="#beta">iPhone beta</a><a href="#download" class="hide-s">Code</a></nav>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="msheet"><span></span><span></span><span></span></button>
   <div class="msheet" id="msheet" hidden>
-    <a href="#problem">Problem</a><a href="#how">Solution</a><a href="#architecture">Architecture</a><a href="#integrate">Integrate</a><a href="#app">App</a><a href="#roadmap">Roadmap</a><a href="#beta">iPhone beta</a><a href="#download">Code</a><a href="#interest" class="ms-last">Get in touch</a>
+    <a href="#problem">Problem</a><a href="#how">Solution</a><a href="#architecture">Architecture</a><a href="#integrate">Integrate</a><a href="#app">App</a><a href="#roadmap">Roadmap</a><a href="#beta">iPhone beta</a><a href="#download">Code</a><a href="#collaborate">Collaborate</a><a href="#faq">FAQ</a><a href="#interest" class="ms-last">Get in touch</a>
   </div>
 </header>
 
@@ -889,6 +890,33 @@ cd ShieldCallAI
     </div>
   </div>
   <p class="note" style="margin-top:12px">Apache-2.0. Research use only.</p>
+</section>
+
+<section id="collaborate">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Collaborate</div>
+    <h2>Ways to help, all in the open</h2>
+    <p>ShieldCall is a one-person research prototype. These are the useful contributions right now.</p>
+  </div>
+  <div class="sgrid reveal">
+    <div class="sok"><h3>Researchers</h3><ul><li>Review the locked benchmark protocol and tell me where it is weak</li><li>Suggest evaluation data closer to real phone calls</li><li>Open an issue on <a href="https://github.com/vmercel/shieldcall-core/issues">shieldcall-core</a></li></ul></div>
+    <div class="sok"><h3>Telecom and fraud teams</h3><ul><li>Tell me which signals a warning layer could use</li><li>Discuss what a small, consent-first lab trial would need</li><li>Use the form below. No pilot exists today.</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:12px">Code is Apache-2.0. See the <a href="https://github.com/vmercel/shieldcall-site/blob/main/LICENSE">LICENSE</a>.</p>
+</section>
+
+<section id="faq">
+  <div class="sec-head reveal">
+    <div class="eyebrow">FAQ</div>
+    <h2>Straight answers</h2>
+  </div>
+  <div class="reveal">
+    <details><summary>Is ShieldCall on the App Store?</summary><p>No. The iPhone app is in TestFlight beta, build 1.0.0 (24). It is not released on the App Store.</p></details>
+    <details><summary>Does it work on real calls?</summary><p>Not shown yet. Results so far are benchmark baselines on public datasets (ASVspoof 2019, 2021 and 5 samples) with stated limits. Real-call validation is not done.</p></details>
+    <details><summary>Does it block calls?</summary><p>No. It is recommend-only and fails open, so if it breaks the call goes through normally.</p></details>
+    <details><summary>Does anyone use it, or is there a pilot?</summary><p>No users, pilots or deployments are claimed. This is a research prototype.</p></details>
+    <details><summary>Can I reuse the code?</summary><p>Yes, under Apache-2.0. Research use is the intent for now.</p></details>
+  </div>
 </section>
 
 <section id="interest">
